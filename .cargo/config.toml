@@ -1,0 +1,14 @@
+# Toolchain: Rust `x86_64-pc-windows-gnullvm` + LLVM-MinGW (clang/lld), sem Visual Studio.
+#   rustup toolchain install stable-x86_64-pc-windows-gnullvm
+#   winget install MartinStorsjo.LLVM-MinGW.UCRT --scope machine
+# Ajuste LLVM_MINGW se o winget instalar em outra pasta.
+[env]
+LLVM_MINGW = "C:/Program Files/WinGet/Packages/MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/llvm-mingw-20261215-ucrt-x86_64"
+
+[target.x86_64-pc-windows-gnullvm]
+linker = "C:/Program Files/WinGet/Packages/MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/llvm-mingw-20261215-ucrt-x86_64/bin/x86_64-w64-mingw32-clang.exe"
+rustflags = [
+    "-C", "dlltool=C:/Program Files/WinGet/Packages/MartinStorsjo.LLVM-MinGW.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/llvm-mingw-20261215-ucrt-x86_64/bin/llvm-dlltool.exe",
+    # libunwind e a runtime C++ embutidas: o .exe não depende de DLL extra.
+    "-C", "link-arg=-static",
+]
